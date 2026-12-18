@@ -231,6 +231,7 @@ footer{padding:40px 0 90px;border-top:1px solid var(--rule);color:var(--muted);f
 </style>
 
 
+
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html">
 </head>
 <body>
@@ -782,7 +783,7 @@ print(세활동.to_string(), "\n현금의 증가", 세활동.sum(), "| 기초 25
       <tr><td>미지급비용</td><td class="n">(22,765,517)</td><td class="n">47,566,180</td><td class="n">(70,331,697)</td><td>연차수당 50,281,532와 이자 1,565,484는 ② 계단에서 따로 더했다. 이를 빼면 남는 차이 (18,484,681) → 위 선급비용 잔차와 정확히 상쇄 (계정 간 재분류로 보임)</td></tr>
       <tr class="bad"><td>미지급금</td><td class="n">7,450,298,560</td><td class="n">7,369,083,638</td><td class="n">81,214,922</td><td>주석으로 원인을 확인하지 못함 — 남은 질문 (투자 관련 미지급금 등일 수 있음)</td></tr>
     </tbody></table></div>
-  <p class="lim">재무상태표만 보고 간접법을 만들면 −507.5억이 나와, 공시 −511.6억과 4.2억 어긋난다. 이 차이가 아래 대결의 재료다.</p>
+  <p class="lim">재무상태표만 보고 간접법을 만들면 −507.5억이 나와, 공시 −511.6억과 4.2억(원 단위로는 4.15억, 화면의 반올림 숫자로 빼면 4.1억) 어긋난다. 이 차이가 아래 대결의 재료다.</p>
   <div class="quiz" data-quiz="lv9"></div>
 </div>
 </section>
@@ -1172,7 +1173,7 @@ $$('.quiz').forEach(function(box){(QZ[box.dataset.quiz]||[]).forEach(function(q)
   d.appendChild(o);d.appendChild(fb);box.appendChild(d);});});
 
 /* ── 용어 말풍선 ── */
-var GL={'현금및현금성자산':['현금및현금성자산','계정','통장 잔액과, 취득 당시 만기 3개월 이내라 바로 현금으로 바꿀 수 있는 금융상품.'],
+var GL={'K-IFRS':['K-IFRS (한국채택국제회계기준)','기준','국제회계기준(IFRS)을 우리말로 옮겨 상장사 등이 따르도록 한 회계 기준.'],'IFRS 18':['IFRS 18','기준','손익계산서 구조와 이자·배당 분류를 바꾸는 새 국제회계기준. 국제 시행은 2027년 예정이며 국내 적용 시점은 회계기준원 확인이 필요하다.'],'현금및현금성자산':['현금및현금성자산','계정','통장 잔액과, 취득 당시 만기 3개월 이내라 바로 현금으로 바꿀 수 있는 금융상품.'],
  '발생주의':['발생주의','원칙','현금이 오간 날이 아니라 거래가 일어난 날에 수익·비용을 잡는 원칙.'],
  '직접법':['직접법','방법','받은 현금과 준 현금을 항목별로 더해 영업활동 현금흐름을 구하는 방법.'],
  '간접법':['간접법','방법','당기순이익에서 출발해 비현금 손익과 영업 자산·부채 변동을 되돌리는 방법.'],

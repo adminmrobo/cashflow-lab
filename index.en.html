@@ -231,6 +231,7 @@ footer{padding:40px 0 90px;border-top:1px solid var(--rule);color:var(--muted);f
 </style>
 
 
+
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -260,10 +261,10 @@ footer{padding:40px 0 90px;border-top:1px solid var(--rule);color:var(--muted);f
   <p class="lead">Profit is the grade written in the ledger; cash flow is the money that actually shows up in the bank account. This page uses the Week 10 example (SG Chemical) to learn the direct and indirect methods, then reads "cash at a loss-making company" through the 2025 audited report of generative AI company Wrtn Technologies and the figures of OpenAI and Anthropic. Finally, the drafting principles are turned into a prompt so a generative AI writes Python code, and that code is cross-checked against the disclosed figures.</p>
   <p class="byline">By Ahn Sangsun (CEO, M-Robo Inc.) · 2026-11-06 · <span class="chip std">Case basis: K-GAAP, FY ended 2025.12.31</span></p>
   <section class="kpis" aria-label="Summary of the case company's figures">
-    <div class="kpi r"><b>−58.12 billion</b><small>Net loss <sup>[1]</sup></small></div>
-    <div class="kpi m"><b>−51.16 billion</b><small>Operating cash flow <sup>[1]</sup></small></div>
-    <div class="kpi g"><b>+78.62 billion</b><small>Financing cash flow <sup>[1]</sup></small></div>
-    <div class="kpi a"><b>+18.64 billion</b><small>Net increase in cash and cash equivalents <sup>[1]</sup></small></div>
+    <div class="kpi r"><b>−581.2 億</b><small>Net loss <sup>[1]</sup></small></div>
+    <div class="kpi m"><b>−511.6 億</b><small>Operating cash flow <sup>[1]</sup></small></div>
+    <div class="kpi g"><b>+786.2 億</b><small>Financing cash flow <sup>[1]</sup></small></div>
+    <div class="kpi a"><b>+186.4 億</b><small>Increase in cash and cash equivalents <sup>[1]</sup></small></div>
   </section>
   <div class="dialog">
     <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p>Profit is the water level in the ledger; cash is the water actually flowing through the pipe. Today we trace with a table why the two move differently.</p></div></div>
@@ -444,9 +445,9 @@ footer{padding:40px 0 90px;border-top:1px solid var(--rule);color:var(--muted);f
   <div class="tw"><table class="tb" id="tb4"></table></div>
   <h3>What counts as a "good indicator," and how far can we go?</h3>
   <section class="kpis" aria-label="Wrtn indicators">
-    <div class="kpi g"><b>15.3배</b><small>영업수익 성장 (30.7 → 471.2억)</small></div>
-    <div class="kpi i"><b>208%</b><small>유동비율 (391.7 ÷ 188.3억)</small></div>
-    <div class="kpi a"><b>82%</b><small>부채비율 (202.1 ÷ 246.3억)</small></div>
+    <div class="kpi g"><b>15.3×</b><small>Operating revenue growth (30.7 → 471.2 億)</small></div>
+    <div class="kpi i"><b>208%</b><small>Current ratio (391.7 ÷ 188.3 億)</small></div>
+    <div class="kpi a"><b>82%</b><small>Debt ratio (202.1 ÷ 246.3 億)</small></div>
     <div class="kpi m"><b>About 7.7 months</b><small>Cash runway (simple calculation, assumptions below)</small></div>
   </section>
   <div class="eq">Cash runway ≈ (cash and cash equivalents 276.5 + short-term financial assets 50.0) ÷ (2025 operating cash outflow 511.6 ÷ 12) = 326.5 ÷ 42.6 ≈ <b>7.7 months</b><br><i>Assumption: operating cash keeps draining in 2026 at the 2025 average rate, with no new funding and no change in revenue. This is a calculation for reading practice, not a forecast.</i></div>
@@ -588,156 +589,156 @@ E. Investing and financing subtotals = disclosed subtotals (to confirm the activ
   </ol></div>
   <details class="math"><summary>Full code (paste directly into Colab)</summary>
     <div class="copyrow"><span class="glabel">code/wrtn_cashflow.py</span><button class="bt" data-copy="fullcode">Copy</button></div>
-    <pre class="code" id="fullcode"># 뤼튼테크놀로지스 2025년 영업활동 현금흐름 — 간접법·직접법 재계산과 검산
-# 출처: (주)뤼튼테크놀로지스 제5기 감사보고서(대주회계법인, 2026.04.14 공시), 일반기업회계기준
-# 생성 경위: code/prompt_cashflow.md 프롬프트에 위 감사보고서 숫자를 붙여 넣어 생성AI(Claude)가 작성 → 실행 확인
-# 단위: 원 (표시는 억원). 유출은 음수.
+    <pre class="code" id="fullcode"># Wrtn Technologies 2025 operating cash flow — recalculation and cross-check, direct and indirect methods
+# Source: Wrtn Technologies Inc., 5th-year audit report (Daejoo Accounting Corp., filed 2026.04.14), K-IFRS-style general accounting standards
+# Origin: the audit report figures were pasted into the prompt in code/prompt_cashflow.md and generated by an AI assistant (Claude), then run to verify
+# Unit: won (displayed in bn won). Outflows are negative.
 import pandas as pd
 
-억 = 100_000_000
-def 억원(v):
-    return round(v / 억, 1)
+bn = 100_000_000
+def bn_won(v):
+    return round(v / bn, 1)
 
-# ── 자료 1. 재무상태표 (영업 관련 계정만, 기초 = 제4기말, 기말 = 제5기말) ──
-재무상태표 = pd.DataFrame([
-    # 계정과목,        구분,   기초,           기말
-    ("현금및현금성자산", "현금", 9_009_895_949, 27_653_370_424),
-    ("매출채권",       "자산", 0,             246_872_869),
-    ("미수금",         "자산", 1_727_015_413, 3_752_431_528),
-    ("선급금",         "자산", 0,             737_097_105),
-    ("선급비용",       "자산", 398_539_979,   574_821_003),
-    ("장기선급비용",   "자산", 0,             404_333_326),
-    ("부가세대급금",   "자산", 214_799_240,   0),
-    ("선급법인세",     "자산", 1_855_500,     80_460_110),
-    ("미지급금",       "부채", 7_317_653_932, 14_686_737_570),
-    ("예수금",         "부채", 217_799_250,   353_309_186),
-    ("부가세예수금",   "부채", 0,             432_843_100),
-    ("미지급비용",     "부채", 84_955_299,    132_521_479),
-    ("선수수익",       "부채", 0,             855_823_963),
-    ("충당부채",       "부채", 0,             778_542_700),
-    ("퇴직급여충당부채", "부채", 779_875_496,  1_373_225_653),
-], columns=["계정과목", "구분", "기초", "기말"])
-재무상태표["증감"] = 재무상태표["기말"] - 재무상태표["기초"]
+# ── Data 1. Balance sheet (operating accounts only; opening = end of year 4, closing = end of year 5) ──
+balance_sheet = pd.DataFrame([
+    # account,           type,    opening,        closing
+    ("Cash and cash equivalents", "cash", 9_009_895_949, 27_653_370_424),
+    ("Trade receivables",         "asset", 0,           246_872_869),
+    ("Other receivables",         "asset", 1_727_015_413, 3_752_431_528),
+    ("Advances paid",             "asset", 0,           737_097_105),
+    ("Prepaid expenses",          "asset", 398_539_979, 574_821_003),
+    ("Non-current prepaid expenses", "asset", 0,        404_333_326),
+    ("VAT input",                 "asset", 214_799_240, 0),
+    ("Prepaid income tax",        "asset", 1_855_500,   80_460_110),
+    ("Accounts payable (other)",  "liability", 7_317_653_932, 14_686_737_570),
+    ("Withholdings payable",      "liability", 217_799_250, 353_309_186),
+    ("VAT output",                "liability", 0,       432_843_100),
+    ("Accrued expenses",          "liability", 84_955_299, 132_521_479),
+    ("Deferred revenue",          "liability", 0,       855_823_963),
+    ("Provisions",                "liability", 0,       778_542_700),
+    ("Retirement benefit provision", "liability", 779_875_496, 1_373_225_653),
+], columns=["account", "type", "opening", "closing"])
+balance_sheet["change"] = balance_sheet["closing"] - balance_sheet["opening"]
 
-# ── 자료 2. 손익계산서 ──
-영업수익 = 47_117_211_348
-영업비용 = 105_969_364_757
-영업외수익 = 860_912_171
-영업외비용 = 130_534_398
-당기순손익 = 영업수익 - 영업비용 + 영업외수익 - 영업외비용      # 법인세비용 0
-assert 당기순손익 == -58_121_775_636
+# ── Data 2. Income statement ──
+operating_revenue = 47_117_211_348
+operating_expenses = 105_969_364_757
+non_operating_income = 860_912_171
+non_operating_expenses = 130_534_398
+net_income = operating_revenue - operating_expenses + non_operating_income - non_operating_expenses   # no income tax expense
+assert net_income == -58_121_775_636
 
-# ── 자료 3. 공시 현금흐름표의 조정 항목 (감사보고서 9쪽 그대로) ──
-비현금비용 = {"급여(연차수당)": 50_281_532, "퇴직급여": 1_086_203_835, "광고선전비(충당부채)": 778_542_700,
-           "감가상각비": 184_559_116, "무형자산상각비": 26_707_418, "이자비용(미지급)": 1_565_484,
-           "외화환산손실": 63_557_728}
-비현금수익 = {"이자수익(미수)": 155_569_485}
-운전자본변동 = {"매출채권": -246_872_869, "미수금": -2_025_416_115, "선급금": -737_097_105,
-            "선급비용": -562_129_669, "부가세대급금": 214_799_240, "선급법인세": -78_604_610,
-            "미지급금": 7_450_298_560, "예수금": 135_509_936, "부가세예수금": 432_843_100,
-            "미지급비용": -22_765_517, "선수수익": 855_823_963, "퇴직금의 지급": -492_853_678}
-투자활동 = {"단기금융자산의 감소": 10_000_000_000, "단기금융자산의 취득": -15_000_000_000,
-          "유형자산의 취득": -368_138_633, "무형자산의 취득": -113_332_320,
-          "보증금의 증가": -246_184_000, "대여금의 증가": -3_091_462_500}
-재무활동 = {"유상증자": 78_821_600_000, "주식선택권의 행사": 6_384_000,
-          "단기차입금의 차입": 210_000_000, "단기차입금의 상환": -413_000_000}
-공시_영업활동 = -51_162_392_072
-공시_투자활동 = -8_819_117_453
-공시_재무활동 = 78_624_984_000
+# ── Data 3. Adjustments from the published cash flow statement (exactly as on p. 9 of the audit report) ──
+non_cash_expenses = {"Salaries (annual leave pay)": 50_281_532, "Retirement benefits": 1_086_203_835, "Advertising (provision)": 778_542_700,
+           "Depreciation": 184_559_116, "Amortization of intangibles": 26_707_418, "Interest expense (accrued)": 1_565_484,
+           "Foreign exchange loss": 63_557_728}
+non_cash_income = {"Interest income (receivable)": 155_569_485}
+working_capital_changes = {"Trade receivables": -246_872_869, "Other receivables": -2_025_416_115, "Advances paid": -737_097_105,
+            "Prepaid expenses": -562_129_669, "VAT input": 214_799_240, "Prepaid income tax": -78_604_610,
+            "Accounts payable (other)": 7_450_298_560, "Withholdings payable": 135_509_936, "VAT output": 432_843_100,
+            "Accrued expenses": -22_765_517, "Deferred revenue": 855_823_963, "Payment of retirement benefits": -492_853_678}
+investing = {"Decrease in short-term financial assets": 10_000_000_000, "Acquisition of short-term financial assets": -15_000_000_000,
+          "Acquisition of property and equipment": -368_138_633, "Acquisition of intangible assets": -113_332_320,
+          "Increase in deposits": -246_184_000, "Increase in loans granted": -3_091_462_500}
+financing = {"Rights offering": 78_821_600_000, "Exercise of stock options": 6_384_000,
+          "Short-term borrowings drawn": 210_000_000, "Short-term borrowings repaid": -413_000_000}
+published_operating = -51_162_392_072
+published_investing = -8_819_117_453
+published_financing = 78_624_984_000
 
-# ── 1. 간접법: 다섯 계단 ──
-행 = [("① 당기순손익", "당기순손실", 당기순손익)]
-행 += [("② 비현금비용 가산", k, v) for k, v in 비현금비용.items()]
-행 += [("③ 비현금수익 차감", k, -v) for k, v in 비현금수익.items()]
-행 += [("④ 운전자본 변동", k, v) for k, v in 운전자본변동.items()]
-간접법 = pd.DataFrame(행, columns=["계단", "계정과목", "금액"])
-간접법_합계 = 간접법["금액"].sum()
-계단별 = 간접법.groupby("계단", sort=False)["금액"].sum()
+# ── 1. Indirect method: five steps ──
+rows = [("① Net income", "Net loss for the period", net_income)]
+rows += [("② Add back non-cash expenses", k, v) for k, v in non_cash_expenses.items()]
+rows += [("③ Less non-cash income", k, -v) for k, v in non_cash_income.items()]
+rows += [("④ Working capital changes", k, v) for k, v in working_capital_changes.items()]
+indirect = pd.DataFrame(rows, columns=["step", "account", "amount"])
+indirect_total = indirect["amount"].sum()
+by_step = indirect.groupby("step", sort=False)["amount"].sum()
 
-# ── 2. 직접법 재구성 (공시는 간접법만 있으므로 강의용 재구성) ──
-w = 운전자본변동
-현금비용 = 영업비용 - sum(v for k, v in 비현금비용.items() if k not in ("이자비용(미지급)", "외화환산손실"))
-직접법 = pd.Series({
-    "고객으로부터 받은 현금": 영업수익 + w["매출채권"] + w["미수금"] + w["선수수익"],
-    "영업비용으로 지급한 현금": -현금비용 + w["선급금"] + w["선급비용"] + w["미지급금"] + w["예수금"]
-                              + w["미지급비용"] + w["퇴직금의 지급"],
-    "부가가치세 순액": w["부가세대급금"] + w["부가세예수금"],
-    "이자·외환 등 영업외 현금": (영업외수익 - 비현금수익["이자수익(미수)"])
-                              - (영업외비용 - 비현금비용["외화환산손실"] - 비현금비용["이자비용(미지급)"]),
-    "법인세 납부(선급)": w["선급법인세"],
+# ── 2. Direct method rebuilt (the published statement shows only the indirect method; this is a teaching reconstruction) ──
+w = working_capital_changes
+cash_expenses = operating_expenses - sum(v for k, v in non_cash_expenses.items() if k not in ("Interest expense (accrued)", "Foreign exchange loss"))
+direct = pd.Series({
+    "Cash received from customers": operating_revenue + w["Trade receivables"] + w["Other receivables"] + w["Deferred revenue"],
+    "Cash paid for operating expenses": -cash_expenses + w["Advances paid"] + w["Prepaid expenses"] + w["Accounts payable (other)"] + w["Withholdings payable"]
+                              + w["Accrued expenses"] + w["Payment of retirement benefits"],
+    "Net VAT": w["VAT input"] + w["VAT output"],
+    "Non-operating cash (interest, FX, etc.)": (non_operating_income - non_cash_income["Interest income (receivable)"])
+                              - (non_operating_expenses - non_cash_expenses["Foreign exchange loss"] - non_cash_expenses["Interest expense (accrued)"]),
+    "Income tax paid (prepaid)": w["Prepaid income tax"],
 })
 
-# ── 3. 세 활동 ──
-세활동 = pd.Series({"영업활동": 간접법_합계, "투자활동": sum(투자활동.values()), "재무활동": sum(재무활동.values())})
-현금 = 재무상태표.set_index("계정과목").loc["현금및현금성자산"]
+# ── 3. Three activities ──
+by_activity = pd.Series({"Operating": indirect_total, "Investing": sum(investing.values()), "Financing": sum(financing.values())})
+cash = balance_sheet.set_index("account").loc["Cash and cash equivalents"]
 
-# ── 4. 검산 A~C ──
-assert 간접법_합계 == 공시_영업활동, "A: 간접법 합계가 공시와 다르다"
-assert 직접법.sum() == 간접법_합계, "B: 직접법과 간접법이 다르다"
-assert 세활동.sum() == 현금["증감"], "C: 세 활동 합계가 현금및현금성자산 증감과 다르다"
-assert (세활동["투자활동"], 세활동["재무활동"]) == (공시_투자활동, 공시_재무활동), "E: 활동별 소계가 공시와 다르다"
+# ── 4. Checks A–C ──
+assert indirect_total == published_operating, "A: indirect total differs from the published figure"
+assert direct.sum() == indirect_total, "B: direct and indirect methods differ"
+assert by_activity.sum() == cash["change"], "C: sum of activities differs from the change in cash and cash equivalents"
+assert (by_activity["Investing"], by_activity["Financing"]) == (published_investing, published_financing), "E: activity subtotals differ from the published figures"
 
-# ── 5. 검산 D: 재무상태표 증감으로 다시 만든 조정액과 대조 ──
-bs = 재무상태표.set_index("계정과목")
-def 증감조정(계정):                      # 자산 증가 −, 부채 증가 +
-    r = bs.loc[계정]
-    return -r["증감"] if r["구분"] == "자산" else r["증감"]
-대조 = pd.DataFrame([
-    (k, v, 증감조정(k)) for k, v in 운전자본변동.items() if k in bs.index
-], columns=["계정과목", "공시조정액", "재무상태표증감"])
-대조["차이"] = 대조["공시조정액"] - 대조["재무상태표증감"]
+# ── 5. Check D: compare with adjustments rebuilt from balance sheet changes ──
+bs = balance_sheet.set_index("account")
+def change_adjustment(account):          # asset increase −, liability increase +
+    r = bs.loc[account]
+    return -r["change"] if r["type"] == "asset" else r["change"]
+compare = pd.DataFrame([
+    (k, v, change_adjustment(k)) for k, v in working_capital_changes.items() if k in bs.index
+], columns=["account", "published_adjustment", "balance_sheet_change"])
+compare["difference"] = compare["published_adjustment"] - compare["balance_sheet_change"]
 
 if __name__ == "__main__":
     pd.set_option("display.unicode.east_asian_width", True)
-    print("[간접법 계단별 합계, 억원]")
-    print(계단별.map(억원).to_string())
-    print("영업활동 현금흐름:", 억원(간접법_합계), "억원 (공시", 억원(공시_영업활동), ")")
-    print("\n[직접법 재구성, 억원]")
-    print(직접법.map(억원).to_string())
-    print("합계:", 억원(직접법.sum()))
-    print("\n[세 활동, 억원]")
-    print(세활동.map(억원).to_string())
-    print("현금 증가:", 억원(세활동.sum()), "| 기초", 억원(현금["기초"]), "→ 기말", 억원(현금["기말"]))
-    print("\n검산 A·B·C·E 통과")
-    print("\n[검산 D: 공시 조정액 vs 재무상태표 증감, 차이가 있는 계정, 원]")
-    print(대조[대조["차이"] != 0].to_string(index=False))
+    print("[Indirect method, totals by step, bn won]")
+    print(by_step.map(bn_won).to_string())
+    print("Operating cash flow:", bn_won(indirect_total), "bn (published", bn_won(published_operating), ")")
+    print("\n[Direct method rebuilt, bn won]")
+    print(direct.map(bn_won).to_string())
+    print("Total:", bn_won(direct.sum()))
+    print("\n[Three activities, bn won]")
+    print(by_activity.map(bn_won).to_string())
+    print("Change in cash:", bn_won(by_activity.sum()), "| opening", bn_won(cash["opening"]), "→ closing", bn_won(cash["closing"]))
+    print("\nChecks A, B, C, E passed")
+    print("\n[Check D: published adjustments vs balance sheet changes, accounts with differences, won]")
+    print(compare[compare["difference"] != 0].to_string(index=False))
 </pre></details>
   <details class="math"><summary>Week 10 example code (SG Chemical direct and indirect methods)</summary>
     <div class="copyrow"><span class="glabel">code/sg_chemical.py</span><button class="bt" data-copy="sgcode">Copy</button></div>
-    <pre class="code" id="sgcode"># 10주차 예제 — (주)SG화학·서울(주) 2014년, 직접법과 간접법 (단위: 원, 유출은 음수)
+    <pre class="code" id="sgcode"># Week 10 example — SG Chemicals and Seoul Co., 2014: direct and indirect methods (unit: won, outflows negative)
 import pandas as pd
 
-손익 = pd.Series({"매출액": 2100, "매출원가": -1100, "보험료": -80, "급여": -550, "감가상각비": -80,
-                "기타영업비용": -100, "이자비용": -30, "무형자산처분이익": 10})
-잔액 = pd.DataFrame({"구분": ["자산", "자산", "자산", "부채", "부채"],
-                   "기초": [230, 280, 10, 100, 20], "기말": [330, 220, 30, 140, 70]},
-                  index=["매출채권", "상품재고", "선급보험료", "매입채무", "미지급급여"])
-잔액["증감"] = 잔액["기말"] - 잔액["기초"]
-d = 잔액["증감"]
+income = pd.Series({"Sales": 2100, "Cost of sales": -1100, "Insurance premium": -80, "Salaries": -550, "Depreciation": -80,
+                "Other operating expenses": -100, "Interest expense": -30, "Gain on disposal of intangibles": 10})
+balances = pd.DataFrame({"type": ["asset", "asset", "asset", "liability", "liability"],
+                   "opening": [230, 280, 10, 100, 20], "closing": [330, 220, 30, 140, 70]},
+                  index=["Trade receivables", "Inventory", "Prepaid insurance", "Trade payables", "Accrued salaries"])
+balances["change"] = balances["closing"] - balances["opening"]
+d = balances["change"]
 
-# 직접법: 항목별 실제 현금
-직접법 = pd.Series({
-    "매출로부터의 현금수입": 손익["매출액"] - d["매출채권"],                          # 2,100 − 100
-    "매입에 대한 현금지출": 손익["매출원가"] - d["상품재고"] + d["매입채무"],          # −1,100 + 60 + 40
-    "급여 등 영업비용 지출": (손익["보험료"] - d["선급보험료"]) + (손익["급여"] + d["미지급급여"])
-                            + 손익["기타영업비용"] + 손익["이자비용"],              # −100 − 500 − 100 − 30
+# Direct method: actual cash by line item
+direct = pd.Series({
+    "Cash received from sales": income["Sales"] - d["Trade receivables"],                          # 2,100 − 100
+    "Cash paid for purchases": income["Cost of sales"] - d["Inventory"] + d["Trade payables"],          # −1,100 + 60 + 40
+    "Cash paid for operating expenses": (income["Insurance premium"] - d["Prepaid insurance"]) + (income["Salaries"] + d["Accrued salaries"])
+                            + income["Other operating expenses"] + income["Interest expense"],              # −100 − 500 − 100 − 30
 })
 
-# 간접법: 당기순이익에서 다섯 계단
-당기순이익 = 손익.sum()
-조정 = pd.Series(-잔액["증감"].where(잔액["구분"] == "자산", -잔액["증감"]))   # 자산 증가 −, 부채 증가 +
-간접법 = pd.Series({"① 당기순이익": 당기순이익,
-                  "② 감가상각비 가산": -손익["감가상각비"],
-                  "③ 무형자산처분이익 차감": -손익["무형자산처분이익"],
-                  "④ 영업 관련 자산·부채 변동": 조정.sum()})
+# Indirect method: from net income in five steps
+net_income = income.sum()
+adjustments = pd.Series(-balances["change"].where(balances["type"] == "asset", -balances["change"]))   # asset increase −, liability increase +
+indirect = pd.Series({"① Net income": net_income,
+                  "② Add back depreciation": -income["Depreciation"],
+                  "③ Less gain on disposal of intangibles": -income["Gain on disposal of intangibles"],
+                  "④ Changes in operating assets and liabilities": adjustments.sum()})
 
-세활동 = pd.Series({"영업활동": 직접법.sum(), "투자활동": 100 - 600, "재무활동": 500 - 70 - 50})
-assert 직접법.sum() == 간접법.sum() == 270
-assert 세활동.sum() == 400 - 250
+by_activity = pd.Series({"Operating": direct.sum(), "Investing": 100 - 600, "Financing": 500 - 70 - 50})
+assert direct.sum() == indirect.sum() == 270
+assert by_activity.sum() == 400 - 250
 
-print(직접법.to_string(), "\n합계", 직접법.sum())
-print(간접법.to_string(), "\n합계", 간접법.sum())
-print(세활동.to_string(), "\n현금의 증가", 세활동.sum(), "| 기초 250 → 기말", 250 + 세활동.sum())
+print(direct.to_string(), "\nTotal", direct.sum())
+print(indirect.to_string(), "\nTotal", indirect.sum())
+print(by_activity.to_string(), "\nChange in cash", by_activity.sum(), "| opening 250 → closing", 250 + by_activity.sum())
 </pre>
     <pre class="code out">Cash received from sales     2000
 Cash paid for purchases    -1000
@@ -782,7 +783,7 @@ Change in cash 150 | opening 250 → closing 400
       <tr><td>Accrued expenses</td><td class="n">(22,765,517)</td><td class="n">47,566,180</td><td class="n">(70,331,697)</td><td>The annual leave pay of 50,281,532 and interest of 1,565,484 were added separately in step ②. Excluding them leaves a difference of 18,484,681, which exactly offsets the prepaid expense residual above (apparently a reclassification between accounts).</td></tr>
       <tr class="bad"><td>Accounts payable (other)</td><td class="n">7,450,298,560</td><td class="n">7,369,083,638</td><td class="n">81,214,922</td><td>Cause not confirmed from the notes — open question (may be payables related to investments, etc.)</td></tr>
     </tbody></table></div>
-  <p class="lim">If you build the indirect method from the balance sheet alone, you get −50.75 billion won, which differs from the disclosed −51.16 billion won by 0.42 billion won. This gap is the subject of the showdown below.</p>
+  <p class="lim">재무상태표만 보고 간접법을 만들면 −507.5억이 나와, 공시 −511.6억과 4.2억(원 단위로는 4.15억, 화면의 반올림 숫자로 빼면 4.1억) 어긋난다. 이 차이가 아래 대결의 재료다.</p>
   <div class="quiz" data-quiz="lv9"></div>
 </div>
 </section>
@@ -1052,14 +1053,14 @@ var v4='ind',mx4=false;
 function draw4(){
   if(v4==='ind'){var a=sum(W.non),b=-sum(W.nrev),c=sum(W.wc);
     waterfall($('#wf4'),[{k:'abs',v:eok(W.ni),name:'① Net loss'},{v:eok(a),name:'② Non-cash expenses'},{v:eok(b),name:'③ Non-cash income'},{v:eok(c),name:'④ Working capital'},{k:'abs',v:eok(W.ocf),name:'⑤ Operating CF',c:'#d672d6'}],{d:1,unit:'bn won'});
-    $('#eq4').innerHTML='−581.2 + 21.9 − 1.6 + 49.2 = <b>−511.6억</b> (공시와 같음)';
+    $('#eq4').innerHTML='−581.2 + 21.9 − 1.6 + 49.2 = <b>−511.6 億</b> (same as filed)';
     $('#ins4').innerHTML='<p class="a">The indirect method steps are short. Of the 58.12 billion won net loss, only 2.19 billion won in non-cash items can be reversed, so most of the loss was real cash outflow.</p>';
     $('#mx4').disabled=true;}
   else{$('#mx4').disabled=false;var inv=eok(W.icf),fin=eok(W.fcf);var it;
     if(mx4){it=[{k:'abs',v:90.1,name:'Opening cash'},{v:-511.6,name:'Operating'},{v:Math.round((inv+788.2)*10)/10,name:'Investing',name2:'(includes capital increase — error)'},{v:Math.round((fin-788.2)*10)/10,name:'Financing'},{k:'abs',v:276.5,name:'Closing cash',c:'#d672d6'}];}
     else it=[{k:'abs',v:90.1,name:'Opening cash'},{v:-511.6,name:'Operating'},{v:inv,name:'Investing'},{v:fin,name:'Financing',name2:'Capital increase 788.2'},{k:'abs',v:276.5,name:'Closing cash',c:'#d672d6'}];
     waterfall($('#wf4'),it,{d:1,unit:'bn won',stamp:mx4?'Example of wrong classification':''});
-    $('#eq4').innerHTML=mx4?'Investing <em>+700.0</em>, financing <em>−2.0</em> → the total is still 186.4, so <i>the identity check alone cannot catch it</i>':'영업 −511.6 + 투자 −88.2 + 재무 +786.2 = <b>+186.4억</b> = 276.5 − 90.1';
+    $('#eq4').innerHTML=mx4?'Investing <em>+700.0</em>, financing <em>−2.0</em> → the total is still 186.4, so <i>the identity check alone cannot catch it</i>':'Operating −511.6 + investing −88.2 + financing +786.2 = <b>+186.4 億</b> = 276.5 − 90.1';
     $('#ins4').innerHTML=mx4?'<p class="r">If you record "receiving investment" as investing activity, the company looks like it earned 70 billion won by selling assets. The total is the same, so the equation still holds. That is why check E, which compares the subtotal of each activity with the disclosure, is needed.</p>':'<p class="g">The source of the cash increase is financing activity. Looking at operating activity alone, 51.16 billion won left the company in one year.</p>';}
 }
 $$('[data-v4]').forEach(function(b){b.addEventListener('click',function(){press($$('[data-v4]'),b);v4=b.dataset.v4;if(v4==='ind'){mx4=false;$('#mx4').setAttribute('aria-pressed','false');}draw4();});});
@@ -1172,7 +1173,7 @@ $$('.quiz').forEach(function(box){(QZ[box.dataset.quiz]||[]).forEach(function(q)
   d.appendChild(o);d.appendChild(fb);box.appendChild(d);});});
 
 /* ── 용어 말풍선 ── */
-var GL={'현금및현금성자산':['Cash and cash equivalents','Account','Bank balance plus financial products that can be turned into cash immediately because they mature within 3 months of acquisition.'],
+var GL={'K-IFRS':['K-IFRS (Korean International Financial Reporting Standards)','Identity','The Korean adoption of IFRS, a set of accounting standards that listed companies and others are required to follow.'],'IFRS 18':['IFRS 18','Identity','A new IFRS standard that changes the structure of the income statement and the classification of interest and dividends. International effect is scheduled for 2027; the date of domestic application needs confirmation from the Korea Accounting Standards Board.'],'현금및현금성자산':['Cash and cash equivalents','Account','Bank balance plus financial products that can be turned into cash immediately because they mature within 3 months of acquisition.'],
  'Accrual basis':['Accrual basis','Principle','Revenue and expenses are recorded when transactions happen, not when cash changes hands.'],
  'Direct method':['Direct method','Method','A method that totals cash received and cash paid by category to get operating cash flow.'],
  'Indirect method':['Indirect method','Method','A method that starts from net income and reverses non-cash items and changes in operating assets and liabilities.'],
